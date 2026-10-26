@@ -9,6 +9,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2601.19747-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2601.19747)
 [![NeurIPS 2026](https://img.shields.io/badge/NeurIPS-2026-4b44ce.svg)](https://neurips.cc/Conferences/2026)
 [![Benchmark](https://img.shields.io/badge/Benchmark-VerilogEval--v2--EXT-0a7bbb.svg)](benchmarks/verilogeval-v2-ext)
+[![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-VerilogEval--v2--EXT-ffd21e.svg)](https://huggingface.co/datasets/xyjoey/VerilogEval-v2-EXT)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/xyjoey/Veri-Sure?style=social)](https://github.com/xyjoey/Veri-Sure)
@@ -22,7 +23,7 @@
 ## 📢 News
 
 - 🎉 **Veri-Sure** has been accepted to **NeurIPS 2026**!
-- 💻 We release the code and the **VerilogEval-v2-EXT** benchmark.
+- 💻 We release the code and the **VerilogEval-v2-EXT** benchmark, also available on [🤗 Hugging Face](https://huggingface.co/datasets/xyjoey/VerilogEval-v2-EXT).
 - 📄 The paper is released on [arXiv](https://arxiv.org/abs/2601.19747).
 
 ## 📖 Overview
@@ -108,6 +109,14 @@ Each problem in [`benchmarks/verilogeval-v2-ext/dataset_spec-to-rtl`](benchmarks
 ProbXXX_<name>_prompt.txt   # natural-language specification
 ProbXXX_<name>_ref.sv       # reference implementation (module RefModule)
 ProbXXX_<name>_test.sv      # golden testbench (instantiates RefModule and TopModule)
+```
+
+The benchmark is also on the Hugging Face Hub at [`xyjoey/VerilogEval-v2-EXT`](https://huggingface.co/datasets/xyjoey/VerilogEval-v2-EXT), with one row per problem and its difficulty label:
+
+```python
+from datasets import load_dataset
+
+ds = load_dataset("xyjoey/VerilogEval-v2-EXT", split="test")
 ```
 
 ## 🛠️ Installation
